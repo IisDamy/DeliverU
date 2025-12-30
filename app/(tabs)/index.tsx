@@ -1,98 +1,74 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Text, View , StatusBar, TextInput, TouchableOpacity} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { FlatList, ScrollView } from "react-native";
+import { useState } from "react";
+import {images} from "../../constants/index";
+import { Image } from "react-native";
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import Fontisto from '@expo/vector-icons/Fontisto';
+import SearchBar from "../components/SearchBar";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function Index() {
 
-export default function HomeScreen() {
+const [activeSortItem, setActiveSortItem] = useState('recent');
+
+ const CATEGORIES = [
+  {name: 'Jollof Rice', logo: 'FRIED_CHICKEN'},
+  {name: 'Shawarma', logo: 'BURGER'},
+  {name: 'Swallow', logo: 'PIZZA'},
+  {name: 'Desserts', logo: 'DESSERT'},
+  {name: 'Drinks', logo: 'DRINKS'},
+  {name: 'Bookings', logo: 'NOODLES'},
+]
+
+const List = [
+  'recent','favorite','rating','popular',
+  'trending',
+]
+
+const Resturants = [
+  {name:'item 7'},
+  {name: 'nutri c'},
+  {name: "uchi's"}
+]
+// add all icons later3.
+// spalsh screen not working
+// make pressable
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+   <SafeAreaView className="flex items-center justify-center">
+      <StatusBar
+        barStyle="light-content"
+        translucent
+        className="bg-green-100"
+      />
+      <View className="bg-green-100 px-2 w-screen flex items-center justify-center
+      self-center z-[-1] absolute top-7 py-3 pb-7">
+      <View className="flex flex-row justify-between w-full items-center">
+        <View className="flex flex-row">
+          <Image
+          source={images.location}
+          resizeMode="contain"
+          tintColor={"#f8f8f8ff"}
+          className="size-5 pl-2 text-white-100"
+          />
+          <Text className="text-white-100">Delivered to</Text>
+          <Text className=" text-[#f3a844]"> Home</Text>
+          <MaterialIcons name="keyboard-arrow-down" size={20} color="#f3a844" />
+        </View>
+        <View className="bell-notification relative right-3">
+           <Fontisto name="bell" size={24} color="#f8f8f8ff" />
+           <View className="bg-[#f3a844] rounded-full relative bottom-7 left-3 h-4 w-4 notification-bell flex items-center justify-center  text-white-100 left">
+            <Text className=" bottom-[2px] text-[#f8f8f8ff]">1</Text>
+           </View>  
+        </View>
+      </View>
+      <SearchBar /> 
+      </View>
+      <ScrollView>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      </ScrollView>
+     
+      
+   </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
